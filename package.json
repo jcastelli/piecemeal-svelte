@@ -1,0 +1,41 @@
+{
+  "name": "piecemeal-svelte",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node local-dev/esbuild.prod.js",
+    "dev": "node local-dev/esbuild.dev.js"
+  },
+  "devDependencies": {
+    "@tsconfig/svelte": "^5.0.2",
+    "@types/node": "^22.13.1",
+    "autoprefixer": "^10.4.20",
+    "esbuild": "0.24.2",
+    "esbuild-plugin-tailwindcss": "^1.2.1",
+    "esbuild-sass-plugin": "^3.3.1",
+    "esbuild-svelte": "^0.9.0",
+    "fs-extra": "^11.3.0",
+    "msw": "^2.7.0",
+    "postcss": "^8.4.49",
+    "postcss-import": "^16.1.0",
+    "postcss-load-config": "^6.0.1",
+    "svelte": "^5.19.8",
+    "svelte-check": "^4.1.4",
+    "svelte-preprocess": "^6.0.3",
+    "svelte-preprocess-sass": "^2.0.1",
+    "tailwindcss": "^3.4.16",
+    "tslib": "^2.6.2",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "esm-env": "^1.2.2",
+    "iconify-icon": "^2.1.0",
+    "sass": "^1.84.0",
+    "svelte": "^5.7.0"
+  },
+  "msw": {
+    "workerDirectory": [
+      "assets\\static\\"
+    ]
+  }
+}
