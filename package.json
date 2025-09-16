@@ -29,7 +29,6 @@
   },
   "dependencies": {
     "esm-env": "^1.2.2",
-    "iconify-icon": "^2.1.0",
     "sass": "^1.84.0",
     "svelte": "^5.7.0"
   },
