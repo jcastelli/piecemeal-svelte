@@ -2,12 +2,12 @@ import * as fs from 'fs-extra'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
-import {sassPlugin} from 'esbuild-sass-plugin'
+import { sassPlugin } from 'esbuild-sass-plugin'
 import { sveltePreprocess } from 'svelte-preprocess'
 import esbuildSvelte from 'esbuild-svelte'
 import postcss from 'postcss'
 import autoprefixer from 'autoprefixer'
-// import { tailwindPlugin } from 'esbuild-plugin-tailwindcss'
+import { tailwindPlugin } from 'esbuild-plugin-tailwindcss'
 
 const __filename = fileURLToPath(import.meta.url); // get the resolved path to the file
 const __dirname = path.dirname(__filename); // get the name of the directory
@@ -24,7 +24,7 @@ const __dirname = path.dirname(__filename); // get the name of the directory
  * @see https://github.com/evanw/esbuild/issues/800
  */
 const onResolvePlugin = {
-  name: 'uc-external-url-plugin',
+  name: 'external-url-plugin',
   setup(build) {
     // Mark paths beginning with '/img' or '/images' as external
     build.onResolve({ filter: /^\/(?:img|images)/ }, args => {
@@ -57,26 +57,26 @@ const hopefullyActuallyIgnoreFilesPlugin = {
 * copying on every file save.
 */
 const copyObj = {
-  'fontawesome': {
-    from: path.join(__dirname, '../../../wwwroot/font-awesome'),
-    to: path.join(__dirname, '../assets/dist/font-awesome'),
-    isCopied: false,
-  },
-  'static': {
-    from: path.join(__dirname, '../assets/static'),
-    to: path.join(__dirname, '../assets/dist/static'),
-    isCopied: false,
-  },
-  'service-worker': {
-    from: path.join(__dirname, './mockServiceWorker.js'),
-    to: path.join(__dirname, '../assets/dist/mockServiceWorker.js'),
-    isCopied: false,
-  },
-  'service-worker-for-dotnet': {
-    from: path.join(__dirname, './mockServiceWorker.js'),
-    to: path.join(__dirname, '../../../wwwroot/mockServiceWorker.js'),
-    isCopied: false,
-  },
+  // 'fontawesome': {
+  //   from: path.join(__dirname, '../../../wwwroot/font-awesome'),
+  //   to: path.join(__dirname, '../assets/dist/font-awesome'),
+  //   isCopied: false,
+  // },
+  // 'static': {
+  //   from: path.join(__dirname, '../assets/static'),
+  //   to: path.join(__dirname, '../assets/dist/static'),
+  //   isCopied: false,
+  // },
+  // 'service-worker': {
+  //   from: path.join(__dirname, './mockServiceWorker.js'),
+  //   to: path.join(__dirname, '../assets/dist/mockServiceWorker.js'),
+  //   isCopied: false,
+  // },
+  // 'service-worker-for-dotnet': {
+  //   from: path.join(__dirname, './mockServiceWorker.js'),
+  //   to: path.join(__dirname, '../../../wwwroot/mockServiceWorker.js'),
+  //   isCopied: false,
+  // },
 }
 
 /**
@@ -105,7 +105,7 @@ const copyAssetsPlugin = {
 }
 
 export const sassOptions = {
-  loadPaths: ['../assets/src',],
+  loadPaths: ['../src/sass',],
   async transform(source) {
     const { css } = await postcss([autoprefixer]).process(source, { from: undefined })
     return css
@@ -122,7 +122,7 @@ export const prodPlugins = [
       dev: false,
     }
   }),
-  // tailwindPlugin(),
+  tailwindPlugin(),
   sassPlugin(sassOptions),
 ]
 
@@ -136,6 +136,6 @@ export const devPlugins = [
     }
   }),
   copyAssetsPlugin,
-  // tailwindPlugin(),
+  tailwindPlugin(),
   sassPlugin(sassOptions),
 ]

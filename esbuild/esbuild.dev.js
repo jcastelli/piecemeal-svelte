@@ -11,10 +11,8 @@ let ctx = await esbuild.context({
   // override the entryPoints for a normal JS/CSS build.
   // This include the HTML in the dist folder for serving a local sandbox. 
   entryPoints: [
-    'assets/src/main.ts',
-    'assets/src/ff-bundle.js',
-    'assets/src/ancillary-rollup-bundles/news/news.ts',
-    'assets/src/index.html',
+    ...globalOptions.entryPoints,
+    'src/index.html',
   ],
   conditions: ["svelte", "browser", "development"],
   define: {
@@ -27,7 +25,7 @@ let ctx = await esbuild.context({
 await ctx.watch()
 
 let { host, port } = await ctx.serve({  
-  servedir: 'assets/dist',
+  servedir: 'dist',
 })
 
 console.log(`listening on ${host}:${port}`)

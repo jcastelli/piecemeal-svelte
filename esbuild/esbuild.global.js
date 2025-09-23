@@ -8,7 +8,7 @@ export const globalOptions = {
     'src/example-separate-bundle.ts',
   ],
   mainFields: ["svelte", "browser", "module", "main"],
-  conditions: ["svelte", "browser"],
+  conditions: ["svelte", "browser", "style"],
   bundle: true,
   outdir: 'dist',
 }

@@ -1,0 +1,22 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/main.css">
+  <title>Local Dev Sandbox</title>
+</head>
+
+<body>
+  <main id="app">
+
+  </main>
+  <script src="/main.js"></script>
+  <script>
+    <!-- Subscribe to esbuild server-sent events for local dev -->
+    new EventSource('/esbuild').addEventListener('change', () => location.reload())
+  </script>
+</body>
+
+</html>
