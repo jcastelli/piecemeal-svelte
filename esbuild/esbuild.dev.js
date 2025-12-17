@@ -22,10 +22,13 @@ let ctx = await esbuild.context({
   plugins,
 })
 
-await ctx.watch()
+await ctx.watch();
 
-let { host, port } = await ctx.serve({  
+const host = '0.0.0.0';
+
+let { port } = await ctx.serve({  
   servedir: 'dist',
+  host,
 })
 
 console.log(`listening on ${host}:${port}`)
